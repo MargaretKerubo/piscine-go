@@ -7,4 +7,3 @@ func StrLen(s string) int {
 	}
 	return count
 }
-// Empty file
