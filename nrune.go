@@ -1,9 +1,13 @@
 package piscine
 
 func NRune(s string, n int) rune {
-	for range s {
-		r := s[n-1]
-		return rune(r)
+	count := 0
+
+	for _, r := range s {
+		count++
+		if count == n {
+			return r
+		}
 	}
 	return 0
 }
