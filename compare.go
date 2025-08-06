@@ -1,7 +1,7 @@
 package piscine
 
 func Compare(a, b string) int {
-    r1 := []rune(a)
+	r1 := []rune(a)
 	r2 := []rune(b)
 	minLen := len(r1)
 	if len(r2) < minLen {
