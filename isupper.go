@@ -4,8 +4,10 @@ func IsUpper(s string) bool {
 	upper := false
 
 	for _, r := range s {
-		if r >= 'A' && r <= 'Z' {
-			upper = true
+		for i := 'A'; i <= 'Z'; i++ {
+			if r == i {
+				upper = true
+			}
 		}
 	}
 	return upper
