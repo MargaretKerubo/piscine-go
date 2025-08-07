@@ -17,16 +17,18 @@ func main() {
 
 	for _, arg := range args {
 		n := 0
+		valid := true
+
 		for i := 0; i < len(arg); i++ {
 			char := arg[i]
 			if char < '0' || char > '9' {
-				z01.PrintRune(' ')
+				valid = false
 				break
 			}
 			n = n*10 + int(char-'0')
 		}
 
-		if n < 1 || n > 26 {
+		if !valid || n < 1 || n > 26 {
 			z01.PrintRune(' ')
 			continue
 		}
