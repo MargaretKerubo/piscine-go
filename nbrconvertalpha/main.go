@@ -21,7 +21,7 @@ func main() {
 			char := arg[i]
 			if char < '0' || char > '9' {
 				z01.PrintRune(' ')
-				continue
+				break
 			}
 			n = n*10 + int(char-'0')
 		}
@@ -37,4 +37,5 @@ func main() {
 		}
 		z01.PrintRune(letter)
 	}
+	z01.PrintRune('\n')
 }
