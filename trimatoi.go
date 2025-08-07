@@ -21,7 +21,7 @@ func TrimAtoi(s string) int {
 			return 0
 		}
 
-		result += result*0 + int(ch-'0')
+		result = result*10 + int(ch-'0')
 	}
 	return result * sign
 }
