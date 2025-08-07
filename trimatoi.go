@@ -3,25 +3,24 @@ package piscine
 func TrimAtoi(s string) int {
 	result := 0
 	sign := 1
-	i := 0
+	signFound := false
+	digitStarted := false
 
-	if len(s) > 0 {
-		switch s[0] {
-		case '-':
-			sign = -1
-			i++
-		case '+':
-			i++
-		}
-	}
-
-	for ; i < len(s); i++ {
-		ch := s[i]
-		if ch < '0' || ch > '9' {
-			return 0
+	for _, ch := range s {
+		if !digitStarted {
+			if ch == '-' && !signFound {
+				sign = -1
+				signFound = true
+				continue
+			} else if ch == '+' && !signFound {
+				signFound = true
+				continue
+			}
 		}
 
-		result = result*10 + int(ch-'0')
+		if ch >= '0' && ch <= '9' {
+			result = result*10 + int(ch-'0')
+		}
 	}
 	return result * sign
 }
