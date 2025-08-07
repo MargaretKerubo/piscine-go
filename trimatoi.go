@@ -20,6 +20,7 @@ func TrimAtoi(s string) int {
 
 		if ch >= '0' && ch <= '9' {
 			result = result*10 + int(ch-'0')
+			digitStarted = true
 		}
 	}
 	return result * sign
