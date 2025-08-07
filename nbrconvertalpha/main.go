@@ -2,7 +2,6 @@ package main
 
 import (
 	"os"
-	"strconv"
 
 	"github.com/01-edu/z01"
 )
@@ -17,8 +16,17 @@ func main() {
 	}
 
 	for _, arg := range args {
-		n, err := strconv.Atoi(arg)
-		if err != nil || n < 1 || n > 26 {
+		n := 0
+		for i := 0; i < len(arg); i++ {
+			char := arg[i]
+			if char < '0' || char > '9' {
+				z01.PrintRune(' ')
+				continue
+			}
+			n = n*10 + int(char-'0')
+		}
+
+		if n < 1 || n > 26 {
 			z01.PrintRune(' ')
 			continue
 		}
