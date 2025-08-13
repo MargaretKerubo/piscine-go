@@ -1,6 +1,5 @@
 package piscine
 
-// import "strings"
 func ShoppingSummaryCounter(str string) map[string]int {
 	result := make(map[string]int)
 	item := ""
