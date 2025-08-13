@@ -10,7 +10,7 @@ func DealAPackOfCards(deck []int) {
 		fmt.Printf("Player %d: ", p)
 		for i := 0; i < cardsPerPlayer; i++ {
 			fmt.Printf("%d", deck[p*cardsPerPlayer+i])
-			if i != cardsPerPlayer+1 {
+			if i != cardsPerPlayer-1 {
 				fmt.Printf(", ")
 			}
 			fmt.Printf("\n")
