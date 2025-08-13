@@ -3,11 +3,8 @@ package piscine
 import "fmt"
 
 func DealAPackOfCards(deck []int) {
-	if len(deck) < 12 {
-		return
-	}
-
-	cardsPerPlayer := len(deck) / 4
+	players := 4
+	cardsPerPlayer := 12 / players
 
 	for p := 1; p <= 4; p++ {
 		fmt.Printf("Player %d: ", p)
