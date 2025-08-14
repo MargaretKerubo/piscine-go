@@ -1,8 +1,9 @@
 package main
 
 import (
-	"fmt"
 	"os"
+
+	"github.com/01-edu/z01"
 )
 
 func addValues(a, b int) int {
@@ -84,13 +85,19 @@ func main() {
 
 	case "/":
 		if numB == 0 {
-			fmt.Println("No division by 0")
+			mess1 := "No division by 0"
+			for _, r := range mess1 {
+				z01.PrintRune(r)
+			}
 		}
 		result = applyFunc(divideValues, numA, numB)
 
 	case "%":
 		if numB == 0 {
-			fmt.Println("No modulo by 0")
+			mess2 := "No division by 0"
+			for _, r := range mess2 {
+				z01.PrintRune(r)
+			}
 		}
 		result = applyFunc(moduloValues, numA, numB)
 
@@ -98,5 +105,5 @@ func main() {
 		return
 	}
 
-	fmt.Println(result)
+	z01.PrintRune(rune(result))
 }
