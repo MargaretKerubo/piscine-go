@@ -5,7 +5,7 @@ func Map(f func(int) bool, a []int) []bool {
 	bools := make([]bool, n)
 
 	for i := 0; i < n; i++ {
-		bools = append(bools, f(a[i]))
+		bools[i] = f(a[i])
 	}
 
 	return bools
