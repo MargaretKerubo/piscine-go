@@ -1,109 +1,122 @@
 package main
 
-import (
-	"os"
+import "os"
 
-	"github.com/01-edu/z01"
-)
-
-func addValues(a, b int) int {
+func addValues(a, b int64) int64 {
 	return a + b
 }
 
-func subtractValues(a, b int) int {
+func subtractValues(a, b int64) int64 {
 	return a - b
 }
 
-func multiplyValues(a, b int) int {
+func multiplyValues(a, b int64) int64 {
 	return a * b
 }
 
-func divideValues(a, b int) int {
+func divideValues(a, b int64) int64 {
 	return a / b
 }
 
-func moduloValues(a, b int) int {
+func moduloValues(a, b int64) int64 {
 	return a % b
 }
 
-func applyFunc(f func(int, int) int, x, y int) int {
-	answer := f(x, y)
-	return answer
+func applyFunc(f func(int64, int64) int64, x, y int64) int64 {
+	return f(x, y)
+}
+
+func intToString(n int64) string {
+	if n == 0 {
+		return "0"
+	}
+	neg := n < 0
+	if neg {
+		n = -n
+	}
+	var digits []byte
+	for n > 0 {
+		digits = append([]byte{byte(n%10) + '0'}, digits...)
+		n /= 10
+	}
+	if neg {
+		digits = append([]byte{'-'}, digits...)
+	}
+	return string(digits)
+}
+
+func atoi(s string) (int64, bool) {
+	if s == "" {
+		return 0, false
+	}
+	neg := false
+	switch s[0] {
+	case '-':
+		neg = true
+		s = s[1:]
+	case '+':
+		s = s[1:]
+	}
+	if s == "" {
+		return 0, false
+	}
+
+	var num int64
+	for _, ch := range s {
+		if ch < '0' || ch > '9' {
+			return 0, false
+		}
+		d := int64(ch - '0')
+		if num > (9223372036854775807-d)/10 {
+			return 0, false // overflow
+		}
+		num = num*10 + d
+	}
+	if neg {
+		num = -num
+	}
+	return num, true
 }
 
 func main() {
 	args := os.Args[1:]
-	a := args[0]
 	b := args[1]
-	c := args[2]
-
-	if len(args) > 3 || len(args) < 3 {
+	a, ok1 := atoi(args[0])
+	c, ok2 := atoi(args[2])
+	if !ok1 || !ok2 {
 		return
 	}
 
-	neg := false
-	start := 0
-	if a[0] == '-' || c[0] == '-' {
-		neg = true
-		start = 1
-	} else if a[0] == '+' || c[0] == '+' {
-		start = 1
+	if len(args) != 3 {
+		return
 	}
 
-	numA := 0
-	for i := start; i < len(a); i++ {
-		ch := a[i]
-		if ch < '0' || ch > '9' {
-			return
-		}
-		numA = numA*10 + int(ch-'0')
-	}
-
-	numB := 0
-	for i := start; i < len(c); i++ {
-		ch := c[i]
-		if ch < '0' || ch > '9' {
-			return
-		}
-		numB = numB*10 + int(ch-'0')
-	}
-
-	if neg {
-		numA, numB = -numA, -numB
-	}
-
-	result := 0
+	var result int64
 	switch b {
 	case "+":
-		result = applyFunc(addValues, numA, numB)
+		result = applyFunc(addValues, a, c)
 
 	case "-":
-		result = applyFunc(subtractValues, numA, numB)
+		result = applyFunc(subtractValues, a, c)
 
 	case "*":
-		result = applyFunc(multiplyValues, numA, numB)
+		result = applyFunc(multiplyValues, a, c)
 
 	case "/":
-		if numB == 0 {
-			mess1 := "No division by 0"
-			for _, r := range mess1 {
-				z01.PrintRune(r)
-			}
+		if c == 0 {
+			os.Stdout.WriteString("No division by 0\n")
 		}
-		result = applyFunc(divideValues, numA, numB)
+		result = applyFunc(divideValues, a, c)
 
 	case "%":
-		if numB == 0 {
-			mess2 := "No division by 0"
-			for _, r := range mess2 {
-				z01.PrintRune(r)
-			}
+		if c == 0 {
+			os.Stdout.WriteString("No modulo by 0\n")
 		}
-		result = applyFunc(moduloValues, numA, numB)
+		result = applyFunc(moduloValues, a, c)
 
 	default:
 		return
 	}
 
-	z01.PrintRune(rune(result))
+	os.Stdout.WriteString(intToString(result) + "\n")
 }
