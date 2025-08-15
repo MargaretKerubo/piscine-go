@@ -1,9 +1,11 @@
 package piscine
 
 func SortWordArr(a []string) {
-	for i := 0; i < len(a)-1; i++ {
-		if a[i] > a[i+1] {
-			a[i], a[i+1] = a[i+1], a[i]
+	for i := 0; i < len(a); i++ {
+		for j := 0; j < len(a)-i-1; j++ {
+			if a[j] > a[j+1] {
+				a[j], a[j+1] = a[j+1], a[j]
+			}
 		}
 	}
 }
