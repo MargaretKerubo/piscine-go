@@ -105,12 +105,14 @@ func main() {
 	case "/":
 		if c == 0 {
 			os.Stdout.WriteString("No division by 0\n")
+			return
 		}
 		result = applyFunc(divideValues, a, c)
 
 	case "%":
 		if c == 0 {
 			os.Stdout.WriteString("No modulo by 0\n")
+			return
 		}
 		result = applyFunc(moduloValues, a, c)
 
