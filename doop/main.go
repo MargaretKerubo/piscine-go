@@ -80,14 +80,14 @@ func atoi(s string) (int64, bool) {
 
 func main() {
 	args := os.Args[1:]
+	if len(args) != 3 {
+		return
+	}
+
 	b := args[1]
 	a, ok1 := atoi(args[0])
 	c, ok2 := atoi(args[2])
 	if !ok1 || !ok2 {
-		return
-	}
-
-	if len(args) != 3 {
 		return
 	}
 
