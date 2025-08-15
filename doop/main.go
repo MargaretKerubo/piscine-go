@@ -2,30 +2,6 @@ package main
 
 import "os"
 
-// func addValues(a, b int64) int64 {
-// 	return a + b
-// }
-
-// func subtractValues(a, b int64) int64 {
-// 	return a - b
-// }
-
-// func multiplyValues(a, b int64) int64 {
-// 	return a * b
-// }
-
-// func divideValues(a, b int64) int64 {
-// 	return a / b
-// }
-
-// func moduloValues(a, b int64) int64 {
-// 	return a % b
-// }
-
-// func applyFunc(f func(int64, int64) int64, x, y int64) int64 {
-// 	return f(x, y)
-// }
-
 func intToString(n int64) string {
 	if n == 0 {
 		return "0"
@@ -56,9 +32,6 @@ func atoi(s string) (int64, bool) {
 		s = s[1:]
 	case '+':
 		s = s[1:]
-	}
-	if s == "" {
-		return 0, false
 	}
 
 	var num int64
@@ -99,14 +72,12 @@ func main() {
 			return
 		}
 		result = a + c
-
 	case "-":
 		if (a < 0 && c > 0 && a < -9223372036854775808+c) ||
 			(a > 0 && c < 0 && a > 9223372036854775807+c) {
 			return
 		}
 		result = a - c
-
 	case "*":
 		if a != 0 && c != 0 {
 			absNum1 := a
@@ -125,7 +96,6 @@ func main() {
 			}
 		}
 		result = a * c
-
 	case "/":
 		if c == 0 {
 			os.Stdout.WriteString("No division by 0\n")
@@ -135,17 +105,14 @@ func main() {
 			return
 		}
 		result = a / c
-
 	case "%":
 		if c == 0 {
 			os.Stdout.WriteString("No modulo by 0\n")
 			return
 		}
 		result = a % c
-
 	default:
 		return
 	}
-
 	os.Stdout.WriteString(intToString(result) + "\n")
 }
