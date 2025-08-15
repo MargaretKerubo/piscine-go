@@ -2,29 +2,29 @@ package main
 
 import "os"
 
-func addValues(a, b int64) int64 {
-	return a + b
-}
+// func addValues(a, b int64) int64 {
+// 	return a + b
+// }
 
-func subtractValues(a, b int64) int64 {
-	return a - b
-}
+// func subtractValues(a, b int64) int64 {
+// 	return a - b
+// }
 
-func multiplyValues(a, b int64) int64 {
-	return a * b
-}
+// func multiplyValues(a, b int64) int64 {
+// 	return a * b
+// }
 
-func divideValues(a, b int64) int64 {
-	return a / b
-}
+// func divideValues(a, b int64) int64 {
+// 	return a / b
+// }
 
-func moduloValues(a, b int64) int64 {
-	return a % b
-}
+// func moduloValues(a, b int64) int64 {
+// 	return a % b
+// }
 
-func applyFunc(f func(int64, int64) int64, x, y int64) int64 {
-	return f(x, y)
-}
+// func applyFunc(f func(int64, int64) int64, x, y int64) int64 {
+// 	return f(x, y)
+// }
 
 func intToString(n int64) string {
 	if n == 0 {
@@ -94,27 +94,44 @@ func main() {
 	var result int64
 	switch b {
 	case "+":
-		result = applyFunc(addValues, a, c)
+		if (a > 0 && c > 9223372036854775807-a) || (c > 0 && a > 9223372036854775807-c) ||
+			(a < 0 && c < 9223372036854775807-a) || (c < 0 && a < 9223372036854775807-c) {
+			return
+		}
+		result = a + c
 
 	case "-":
-		result = applyFunc(subtractValues, a, c)
+		if (a < 0 && c > 0 && a-c < 9223372036854775807) || (c > 0 && a < 9223372036854775807+c) ||
+			(a > 0 && c < 0 && a-c > -9223372036854775808) || (c < 0 && a > 9223372036854775807+c) {
+			return
+		}
+		result = a - c
 
 	case "*":
-		result = applyFunc(multiplyValues, a, c)
+		if a != 0 && c != 0 {
+			if a > 9223372036854775807/c || a < 9223372036854775807/c ||
+				c > 9223372036854775807/a || c < 9223372036854775807/a {
+				return
+			}
+		}
+		result = a * c
 
 	case "/":
 		if c == 0 {
 			os.Stdout.WriteString("No division by 0\n")
 			return
 		}
-		result = applyFunc(divideValues, a, c)
+		if a == 9223372036854775807 && c == -1 {
+			return
+		}
+		result = a / c
 
 	case "%":
 		if c == 0 {
 			os.Stdout.WriteString("No modulo by 0\n")
 			return
 		}
-		result = applyFunc(moduloValues, a, c)
+		result = a % c
 
 	default:
 		return
