@@ -9,12 +9,12 @@ func SplitWhiteSpaces(s string) []string {
 	word := ""
 
 	for _, r := range s {
-		if r != '\n' || r != '\t' && r != ' ' {
-			if word == "" {
-				word += string(r)
-			} else {
+		if r != '\n' && r != '\t' && r != ' ' {
+			if word != "" {
 				newS = append(newS, word)
 				word = ""
+			} else {
+				word += string(r)
 			}
 		}
 	}
