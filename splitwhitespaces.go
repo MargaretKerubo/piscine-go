@@ -6,19 +6,20 @@ func SplitWhiteSpaces(s string) []string {
 	}
 
 	newS := []string{}
-	inWord := true
 	word := ""
 
 	for _, r := range s {
 		if r != '\n' && r != '\t' && r != ' ' {
-			word += string(r)
-		} else {
-			inWord = false
+			if word == "" {
+				word += string(r)
+			} else {
+			newS = append(newS, word)
 			word = ""
+			}
 		}
 	}
 
-	if !inWord {
+	if word != "" {
 		newS = append(newS, word)
 	}
 	return newS
