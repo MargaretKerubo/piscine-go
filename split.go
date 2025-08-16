@@ -14,11 +14,17 @@ func Split(s, sep string) []string {
 				if word != "" {
 					newStrs = append(newStrs, word)
 					word = ""
+					i++
 				}
 			} else {
 				word += string(s[i])
 			}
 		}
 	}
+
+	if word != "" {
+		newStrs = append(newStrs, word)
+	}
+
 	return newStrs
 }
