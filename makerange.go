@@ -8,7 +8,7 @@ func MakeRange(min, max int) []int {
 	size := max - min
 	numbers := make([]int, size)
 	for i := 0; i < size; i++ {
-		numbers[i] = min + 1
+		numbers[i] = min + i
 	}
 	return numbers
 }
