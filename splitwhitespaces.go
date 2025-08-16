@@ -15,11 +15,11 @@ func SplitWhiteSpaces(s string) []string {
 		} else {
 			inWord = false
 		}
-		word = ""
 	}
 
 	if !inWord {
 		newS = append(newS, word)
+		word = ""
 	}
 	return newS
 }
