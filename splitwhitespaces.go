@@ -13,8 +13,8 @@ func SplitWhiteSpaces(s string) []string {
 			if word == "" {
 				word += string(r)
 			} else {
-			newS = append(newS, word)
-			word = ""
+				newS = append(newS, word)
+				word = ""
 			}
 		}
 	}
