@@ -1,7 +1,7 @@
 package piscine
 
-func MakeRange(min, max int) []int {
-	if min > max {
+func MakeRange(min, max int) []int {	
+	if min > max || (min == 0 && max == 0) {
 		return nil
 	}
 
