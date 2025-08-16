@@ -14,8 +14,8 @@ func SplitWhiteSpaces(s string) []string {
 			word += string(r)
 		} else {
 			inWord = false
-			word = ""
 		}
+		word = ""
 	}
 
 	if !inWord {
