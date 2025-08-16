@@ -5,9 +5,9 @@ func ConcatParams(args []string) string {
 		return ""
 	}
 
-	newArgs := args[0]
-	for _, str := range args[1:] {
-		newArgs = "\n" + str
+	newArgs := ""
+	for _, str := range args {
+		newArgs = str + "\n"
 	}
 	return newArgs
 }
