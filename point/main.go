@@ -7,24 +7,21 @@ type point struct {
 	y int
 }
 
-func Itoa(n int) {
-	if n == 0 {
-		z01.PrintRune('0')
-		return
-	}
+func printNbr(n int) {
 	if n < 0 {
 		z01.PrintRune('-')
+		if n == -9223372036854775808 { // min int case
+			printNbr(922337203685477580)
+			z01.PrintRune('8')
+			return
+		}
 		n = -n
 	}
-	var digits []rune
-	for n > 0 {
-		d := n % 10
-		digits = append(digits, rune('0'+d))
-		n /= 10
+
+	if n >= 10 {
+		printNbr(n / 10)
 	}
-	for i := len(digits) - 1; i >= 0; i-- {
-		z01.PrintRune(digits[i])
-	}
+	z01.PrintRune(rune(n%10 + '0'))
 }
 
 func printStr(s string) {
@@ -45,8 +42,8 @@ func main() {
 	setPoint(points)
 
 	printStr("x = ")
-	Itoa(points.x)
+	printNbr(points.x)
 	printStr(", y = ")
-	Itoa(points.y)
+	printNbr(points.y)
 	z01.PrintRune('\n')
 }
