@@ -8,23 +8,22 @@ func Split(s, sep string) []string {
 	newStrs := []string{}
 	word := ""
 
-	for i := 0; i < len(s)-1; i++ {
-		for j := 0; j < len(sep)-1; j++ {
-			if s[i] == sep[j] && s[i+1] == sep[j+1] {
-				if word != "" {
-					newStrs = append(newStrs, word)
-					word = ""
-					i++
-				}
-			} else {
-				word += string(s[i])
+	for i := 0; i < len(s); {
+		x := len(sep)
+		if x > 0 && i+x <= len(s) && s[i:i+x] == sep {
+			if word != "" {
+				newStrs = append(newStrs, word)
+				word = ""
 			}
+			i = i + x
+		} else {
+			word += string(s[i])
+			i++
 		}
 	}
 
 	if word != "" {
 		newStrs = append(newStrs, word)
 	}
-
 	return newStrs
 }
