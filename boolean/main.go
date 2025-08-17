@@ -10,12 +10,12 @@ type boolean bool
 
 const (
 	yes boolean = true
-	no boolean = false
+	no  boolean = false
 )
 
 const (
 	EvenMsg = "I have an even number of arguments"
-	OddMsg = "I have an odd number of arguments"
+	OddMsg  = "I have an odd number of arguments"
 )
 
 func printStr(s string) {
@@ -36,7 +36,6 @@ func isEven(nbr int) boolean {
 func main() {
 	Arg := os.Args[1:]
 	lengthOfArg := len(Arg)
-	
 	if isEven(lengthOfArg) == yes {
 		printStr(EvenMsg)
 	} else {
