@@ -23,6 +23,6 @@ func main() {
 
 	output := []rune{'x', ' ', '=', ' ', four, two, ',', ' ', 'y', ' ', '=', ' ', two, one, '\n'}
 	for _, v := range output {
-    	z01.PrintRune(v)
+		z01.PrintRune(v)
 	}
 }
