@@ -13,11 +13,11 @@ func setPoint(ptr *point) {
 }
 
 func main() {
-    points := &point{}
+	points := &point{}
 
     setPoint(points)
 
-    four := '0' + 4
+	four := '0' + 4
     two := '0' + 2
     one := '0' + 1
 
