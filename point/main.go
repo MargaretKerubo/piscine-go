@@ -15,14 +15,14 @@ func setPoint(ptr *point) {
 func main() {
 	points := &point{}
 
-    setPoint(points)
+	setPoint(points)
 
 	four := '0' + 4
-    two := '0' + 2
-    one := '0' + 1
+	two := '0' + 2
+	one := '0' + 1
 
-    output := []rune{'x', ' ', '=', ' ', four, two, ',', ' ', 'y', ' ', '=', ' ', two, one, '\n'}
-    for _, v := range output {
-        z01.PrintRune(v)
-    }
+	output := []rune{'x', ' ', '=', ' ', four, two, ',', ' ', 'y', ' ', '=', ' ', two, one, '\n'}
+	for _, v := range output {
+    	z01.PrintRune(v)
+	}
 }
